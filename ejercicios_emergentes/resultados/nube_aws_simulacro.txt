@@ -1,0 +1,8 @@
+SIMULACRO: cliente S3 de mentira, no se usó AWS.
+
+1. Subido como: reportes/usuario-3/5a550b1878c8-ruta_bienestar_1.pdf
+2. Reportes de la persona 3: [('reportes/usuario-3/5a550b1878c8-ruta_bienestar_1.pdf', 1376)]
+3. Reportes de la persona 4 (otra carpeta): []
+4. Verificación del archivo guardado: íntegro
+5. Verificación tras alterar un byte en la 'nube': ALTERADO
+6. Intento de subir un .txt -> Solo se aceptan archivos .pdf.

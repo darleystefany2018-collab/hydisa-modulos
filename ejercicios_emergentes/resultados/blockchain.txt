@@ -1,0 +1,20 @@
+Cadena creada con 6 bloques (el primero es el bloque génesis).
+
+  #0  genesis      nonce=11917  hash=0005b88fd9f3147f…  anterior=00000000…
+  #1  publicada    nonce=2923   hash=000bc828e0332f94…  anterior=0005b88f…
+  #2  publicada    nonce=8060   hash=000a2b87e4e7ef2a…  anterior=000bc828…
+  #3  reservada    nonce=366    hash=000b74d88ad8c7f8…  anterior=000a2b87…
+  #4  reprogramada nonce=613    hash=000473f353c1963b…  anterior=000b74d8…
+  #5  cancelada    nonce=3513   hash=000e547d280fdb6b…  anterior=000473f3…
+
+Verificación inicial: cadena íntegra
+Guardada y cargada de nuevo desde cadena_hydisa.json: íntegra
+
+Ataque 1: cambiar la persona de una reserva (bloque #3) sin tocar nada más
+  Resultado: DETECTADO en el bloque #3: el contenido del bloque no coincide con su hash
+
+Ataque 2: cambiar el evento y recalcular el hash de ese bloque (sin rehacer la prueba de trabajo)
+  Resultado: DETECTADO en el bloque #3: el bloque no cumple la prueba de trabajo
+
+Ataque 3: cambiar el evento y rehacer también la prueba de trabajo de ese bloque (pero no los siguientes)
+  Resultado: DETECTADO en el bloque #4: no está enlazado con el bloque anterior

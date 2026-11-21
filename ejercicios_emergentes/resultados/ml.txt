@@ -1,0 +1,36 @@
+Entrenamiento: 820 frases sintéticas | Prueba: 48 frases escritas a mano
+De las 48 frases de prueba, 24 traen una palabra clave de HYDISA y 24 no.
+
+                               Motor de reglas     Modelo ML
+Exactitud total                         50.0 %        93.8 %
+Frases con palabra clave               100.0 %        95.8 %
+Frases sin palabra clave                 0.0 %        91.7 %
+
+El motor de reglas no dio ninguna respuesta en 24 frases.
+
+Matriz de confusión del modelo (filas = real, columnas = predicho; orden: Físico, Emocional, Mental, Energético)
+  Físico     [11, 0, 1, 0]
+  Emocional  [2, 10, 0, 0]
+  Mental     [0, 0, 12, 0]
+  Energético [0, 0, 0, 12]
+
+Informe por categoría (modelo ML):
+              precision    recall  f1-score   support
+
+      Físico       0.85      0.92      0.88        12
+   Emocional       1.00      0.83      0.91        12
+      Mental       0.92      1.00      0.96        12
+  Energético       1.00      1.00      1.00        12
+
+    accuracy                           0.94        48
+   macro avg       0.94      0.94      0.94        48
+weighted avg       0.94      0.94      0.94        48
+
+Frases que el modelo clasificó mal:
+  - "Tengo problemas de sueño desde el mes pasado."  real=Físico  predicho=Mental
+  - "Tengo miedo de no cumplir lo que esperan de mí."  real=Emocional  predicho=Físico
+  - "Me preocupo demasiado por todo lo que puede salir mal."  real=Emocional  predicho=Físico
+
+Ejemplo con una frase nueva:
+  "Últimamente no puedo dormir y estoy muy nervioso" -> Físico (56 % de confianza)
+  "Me cuesta mucho concentrarme en el trabajo" -> Mental (46 % de confianza)

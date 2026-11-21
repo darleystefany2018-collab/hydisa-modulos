@@ -1,0 +1,24 @@
+Envío de 7 días de lecturas del dispositivo simulado 'pulsera-01':
+
+  2026-11-12  sueño= 7.5 h  pasos= 8251  agua= 1  -> HTTP 201, 1 sugerencia(s)
+        · Tomaste 1 vaso(s) de agua: Lleva una botella de agua y bebe a lo largo del día.
+  2026-11-13  sueño= 6.1 h  pasos= 7590  agua= 6  -> HTTP 201, 0 sugerencia(s)
+  2026-11-14  sueño= 4.9 h  pasos= 3882  agua= 6  -> HTTP 201, 2 sugerencia(s)
+        · Dormiste 4.9 h: Establece una hora fija para dormir.
+        · Diste 3882 pasos: Camina 20 minutos al aire libre.
+  2026-11-15  sueño= 4.6 h  pasos= 5416  agua= 2  -> HTTP 201, 2 sugerencia(s)
+        · Dormiste 4.6 h: Establece una hora fija para dormir.
+        · Tomaste 2 vaso(s) de agua: Lleva una botella de agua y bebe a lo largo del día.
+  2026-11-16  sueño= 6.3 h  pasos= 2278  agua= 6  -> HTTP 201, 1 sugerencia(s)
+        · Diste 2278 pasos: Camina 20 minutos al aire libre.
+  2026-11-17  sueño= 8.2 h  pasos= 9959  agua= 8  -> HTTP 201, 0 sugerencia(s)
+  2026-11-18  sueño= 3.9 h  pasos= 7599  agua= 4  -> HTTP 201, 2 sugerencia(s)
+        · Dormiste 3.9 h: Establece una hora fija para dormir.
+        · Tomaste 4 vaso(s) de agua: Lleva una botella de agua y bebe a lo largo del día.
+
+Pruebas de seguridad y validación:
+  Lectura con sueño de 99 h        -> 400 horas_sueno debe estar entre 0 y 24.
+  Clave de dispositivo incorrecta  -> 401
+
+Resumen guardado en la base de datos:
+  {"dispositivo_id": "pulsera-01", "lecturas": 7, "promedio_horas_sueno": 5.9, "promedio_pasos": 6425, "promedio_vasos_agua": 4.7}
